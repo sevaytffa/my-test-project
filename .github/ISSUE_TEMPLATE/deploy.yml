@@ -1,0 +1,60 @@
+name: Solicitação de deploy
+description: Pede à equipe de produto o deploy de uma Release aprovada.
+title: "Deploy vX.Y.Z"
+labels: ["deploy"]
+body:
+  - type: input
+    id: release
+    attributes:
+      label: Release
+      description: Link da GitHub Release a implantar.
+      placeholder: https://github.com/sevaytffa/my-test-project/releases/tag/v1.4.0
+    validations:
+      required: true
+  - type: input
+    id: imagem
+    attributes:
+      label: Artefato
+      description: Imagem gerada para a Release (image.txt anexado a ela) ou "código-fonte da tag".
+      placeholder: ghcr.io/org/repo:v1.4.0@sha256:...
+    validations:
+      required: true
+  - type: dropdown
+    id: ambiente
+    attributes:
+      label: Ambiente
+      options:
+        - Homologação
+        - Produção
+    validations:
+      required: true
+  - type: input
+    id: rollback
+    attributes:
+      label: Versão para rollback
+      description: Release anterior a reimplantar se algo der errado.
+      placeholder: v1.3.2
+    validations:
+      required: true
+  - type: textarea
+    id: notas
+    attributes:
+      label: Notas para o deploy
+      description: Migrations, variáveis de ambiente novas ou alteradas e passos manuais, na ordem.
+      value: Nenhuma.
+    validations:
+      required: true
+  - type: input
+    id: janela
+    attributes:
+      label: Janela desejada
+      placeholder: 2026-12-15, após 20h
+  - type: checkboxes
+    id: confirmacoes
+    attributes:
+      label: Confirmações do solicitante
+      options:
+        - label: Todos os PRs desta Release foram aprovados por outro dev e passaram no Snyk.
+          required: true
+        - label: As notas para o deploy foram conferidas com o diff da Release.
+          required: true
