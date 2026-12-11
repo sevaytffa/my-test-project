@@ -1,0 +1,7 @@
+# Quem precisa aprovar cada área. Com "Require review from Code Owners" no
+# ruleset da branch principal, o PR só entra com aprovação de um dono.
+# Conta pessoal de teste: não há times, então os donos são usuários.
+# Inclua aqui a conta que vai revisar os PRs (ela precisa ser colaboradora
+# com permissão de escrita). A última regra que casar com o arquivo vence.
+
+*                   @sevaytffa
